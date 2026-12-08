@@ -1,6 +1,6 @@
 # Pantri — Privacy Policy
 
-**Last updated:** November 9, 2026
+**Last updated:** December 8, 2026
 
 ## Our approach
 
@@ -70,7 +70,7 @@ and are associated with the anonymous identifier above:
   occurred, including crash diagnostics provided by iOS. These are stripped of your recipes,
   imported content, URLs, and any credentials.
 
-We use this only to fix bugs and improve reliability. We do **not** use it for advertising
+We use this only to fix bugs, improve reliability, and understand which features are used. We do **not** use it for advertising
 or for tracking you across other apps or websites.
 
 ## In-app purchases
