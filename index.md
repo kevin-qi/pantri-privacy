@@ -1,20 +1,60 @@
 # Pantri — Privacy Policy
 
-**Last updated:** December 8, 2026
+**Last updated:** December 28, 2026
 
 ## Our approach
 
 Pantri keeps your recipes, shopping lists, and pantry inventory on your device. We don't
-sell your data, show ads, or track you across other apps or websites. There are no user
-accounts and no sign-up. Data leaves your device only when you use a feature that needs it:
-importing a recipe or a shopping list, asking Pantri to sort recipes into a folder, sending us
-feedback, limited reliability diagnostics, and verifying an in-app purchase if you make one.
+sell your data, show ads, or track you across other apps or websites. You don't need an
+account; you sign in only if you choose to share or to keep several devices the same. Data leaves your device
+only when you use a feature that needs it: importing a recipe or a shopping list, asking
+Pantri to sort recipes into a folder, sending us feedback, sharing with others, syncing your devices, limited
+reliability diagnostics, and verifying an in-app purchase if you make one.
 
 ## Data stored on your device
 
 Your recipes, shopping lists, pantry inventory, baskets, folders, and app settings are
 stored **locally on your device**. We do not copy this to our servers and we do not sync it
-across devices. Deleting the app removes this data.
+across devices, unless you choose to share or to sync (both below). Deleting the app
+removes the data on your device.
+
+## Sharing (optional)
+
+You can share any pantry or basket you choose with other people. This is optional and needs **Sign in with
+Apple**. If you never sign in, nothing in this section applies to you.
+
+- **Signing in:** we store the identifier Apple gives us for you, and a token from Apple
+  that lets us end the Sign in with Apple link when you delete your account. We do not ask
+  Apple for your name or email address.
+- **What we store on our servers when you share:** the pantries and baskets you share (item names, amounts, dates, ticks, and
+  the titles of recipes an item came from), their names, the name you
+  typed and the drawing you picked for yourself, who shares with whom, who added or ticked an item, and what kind of
+  change was made and when for the last 30 days. This is linked to your account and
+  readable by us and by the people it is shared with. It is sent over an encrypted
+  connection and is not end-to-end encrypted.
+- **What stays on your device:** your recipes, folders, settings, and the pantries and baskets you have not
+  shared, unless you sync your devices. New ones are private until you share them. (When you import, the names and
+  descriptions of your folders go to the AI with it, as described below.)
+- **Leaving:** when you leave, or someone takes you off, you can keep a private copy on your
+  device or delete it. Items you added that others still use stay with them without your name.
+- **How long it is kept:** while it is in use. What nobody has used for a year is deleted.
+
+## Syncing your own devices (optional)
+
+If you are signed in and turn syncing on, a copy of your library is kept on our servers so
+that your other devices show the same. Pantri tells you before the first copy is made. If
+you never turn it on, nothing in this section applies to you.
+
+- **What we store:** your recipes with their notes, ratings, folders and photos (a smaller
+  copy of each photo, your own and the one that came with the recipe), your lists, your
+  pantries and baskets, and one setting. It is linked to your account.
+- **What stays on your device:** the raw text a recipe was imported from, what you usually
+  buy, and your other settings.
+- **Who can read it:** only your own devices, and we as the operator of the servers. We do
+  not look at it except to fix a fault or when the law requires it. It is sent over an
+  encrypted connection and is not end-to-end encrypted.
+- **How long it is kept:** until you delete it or your account. Turning syncing off stops new
+  copies; what is stored stays until you delete your account.
 
 ## Data that leaves your device
 
@@ -24,19 +64,38 @@ When you import a recipe, or paste or import a shopping list for Pantri to organ
 content you choose to import is sent through our secure relay to **OpenRouter**, which
 routes it to the AI model that extracts the ingredients, items, and instructions. The
 content sent is the import material itself — web page text, a video's caption or
-description, text you type or paste, or text extracted from a photo — and only what is
-needed for parsing. We do **not** include your name, contact details, or device
-identifiers in these requests.
+description, text you type or paste, or text extracted from a photo — and, so the AI can
+suggest a folder, the names and descriptions of your recipe folders. Nothing else is sent:
+we do **not** include your name, contact details, or device identifiers in these requests.
 
 For **photo imports**, the text is extracted **on your device** using your phone's built-in
 text-recognition capability. The photo itself is never sent to us or to any third party —
 only the extracted text enters the import process above.
+
+**Help improve imports (on unless you turn it off).** While this setting is on, our server
+keeps the **text** of each recipe import that Pantri sent to the AI — the page text, caption
+or description, the text you pasted, or the text read from your photo, and the names and
+descriptions of your folders that went with it — the **link** you imported from, and what
+the AI made of it, so we can fix imports that fail and test improvements on real examples. This
+text can hold personal details, for example anything written in a photo you import, text
+you paste, or the caption of a private post. It is kept **with your app account's
+identifier** (it is linked to you, not anonymous), for **90 days**, and is deleted sooner
+when you delete your account. The photo itself is never kept. You can turn this off at any
+time in **Settings → Imports → Help improve imports**; it applies from your next import.
+Shopping lists you import or organize are never kept.
 
 ### Sorting recipes into folders
 
 If you ask Pantri to suggest which of your saved recipes belong in a folder, the folder's name
 and short summaries of your saved recipes (such as their titles) are sent through the same
 relay so the AI can suggest matches. Nothing is moved until you confirm.
+
+### Reading recipes in your language
+
+If a recipe is written in another language than the one you read recipes in, its text (title,
+description, ingredients and steps, not your own notes) is sent through the same relay so the
+AI can translate it. So is the name of a food you type in another script. The text is not kept
+on our servers; the translation is saved on your device.
 
 ### Feedback
 
@@ -53,7 +112,15 @@ would, to obtain the recipe content.
 
 To run the AI relay and diagnostics securely, the app creates an **anonymous identifier**
 managed by our backend provider (Supabase). It is **not** linked to your name, email, or any
-account. It exists so requests can be authenticated and rate-limited.
+account, and no sign-up is needed. It exists so requests can be authenticated and
+rate-limited. If you choose Sign in with Apple (see Sharing), that identifier becomes
+your account.
+
+## Checking that it is the genuine app
+
+To stop automated abuse, Pantri asks Apple and Google Firebase to confirm that it is the
+genuine app on a real device. This happens before your first import that uses AI. We store
+only a one-way hash of the result.
 
 ## Diagnostics
 
@@ -81,16 +148,20 @@ feature, associated with the anonymous identifier above.
 
 ## Notifications
 
-Import-complete notifications are scheduled locally on your device. We do not use push
-notification tokens.
+Pantri sends no notifications, and we do not use push notification tokens.
 
 ## Third parties we use
 
-- **Supabase** — our backend. It manages the anonymous identity, relays parsing requests,
-  verifies purchases, and stores the diagnostics described above.
+- **Supabase** — our backend. It manages the anonymous identity and accounts, relays
+  parsing requests, verifies purchases, stores what people share and sync, and
+  stores the diagnostics described above.
+- **Apple** — Sign in with Apple, only if you choose to share or sync.
 - **OpenRouter** and the AI model providers it routes to — process the content you import
   in order to return the parsed result. We may change the specific underlying model over
   time; the categories of data sent do not change.
+- **Apple and Google Firebase (App Check)** — confirm that it is the genuine app on a real
+  device. Google receives Apple's proof, the device model, the system version and the name of
+  the app, and none of your recipes or lists.
 - **Apple / Google on-device text recognition** — used for photo import. Runs on your
   device; images are not sent to us or a third party.
 
@@ -101,12 +172,15 @@ We do not use advertising SDKs, and we do not sell or share your data with data 
 - **On-device data** (recipes, lists, pantry): stays on your device and is removed when you
   delete the app.
 - **Server-side data** is deleted automatically: usage events and feedback messages after 180 days, crash and
-  error reports after 365 days, and import and AI-usage logs (including imported URLs)
-  after 400 days.
-- **Delete it yourself, any time:** **Settings → Delete all Pantri data** permanently
+  error reports after 365 days, import and AI-usage logs (including imported URLs)
+  after 400 days, and the recipe import text kept under **Help improve imports** after 90 days. What you share and sync is kept as described above.
+- **Delete it yourself, any time:** **Settings → Delete all my data** permanently
   deletes every server record tied to your anonymous identifier, including the identifier
-  itself, and clears all Pantri data on your device. You can also request deletion at
-  **dev@justgoup.app**.
+  itself, and clears all Pantri data on your device. If you signed in, this also takes you
+  out of everything you share, removes your name from it, ends the Sign in with Apple link
+  and deletes your account with everything you synced. Items you added that others still use stay
+  with them without your name; what nobody is left in is deleted. You can also request
+  deletion at **dev@justgoup.app**.
 
 ## Children
 

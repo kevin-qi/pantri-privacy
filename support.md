@@ -28,7 +28,7 @@ If the recipe came through but something looks wrong, open it, tap the menu, and
 
 On the Import screen, choose **Photo** and take a picture or pick one (or a few) from your library. Cookbook pages, recipe cards and screenshots all work. Flat, well-lit photos where the text is easy to read give the best results.
 
-The text is read on your phone. The photo itself is never uploaded anywhere.
+The text is read on your phone, and the photo you import from is not uploaded. (If you turn on **On all my devices**, the pictures shown on your recipes are saved to your account.)
 
 ### Sharing a recipe to Pantri
 
@@ -44,17 +44,17 @@ Those are things Pantri thinks are already in your pantry, so you don't buy them
 
 ### How do things get into my pantry?
 
-When you check something off in a basket, it moves into your pantry a day later. You can also tap **Move to pantry** in a basket to do it right away, or add items yourself on the Pantry tab. If you'd rather manage the pantry by hand, turn off **Settings → Auto-stock pantry from checked items**.
+When you check something off in a basket, it moves into your pantry a day later. You can also tap **Move to pantry** in a basket to do it right away, or add items yourself on the Pantry tab. If you'd rather manage the pantry by hand, turn off **Settings → Move checked items to pantry after a day**.
 
 ### Where is my data, and how do I back it up?
 
-Your recipes, baskets, lists and pantry are stored on your phone. There's no account, and nothing is synced between devices.
+Your recipes, baskets, lists and pantry are stored on your phone. You don't need an account. Only if you choose to share a pantry or basket, or to keep several devices the same, do you sign in with Apple, and what you share or sync is then stored on our server too.
 
-To keep a copy, go to **Settings → Backup & restore → Save backup**. That creates a file you can keep in Files, iCloud Drive, or anywhere else you like. To bring it back on a new phone, use **Restore** and pick that file. Restoring replaces what's currently in the app, so save a backup first if you want to keep both.
+To keep a copy, go to **Settings → Save backup**. That creates a file you can keep in Files, iCloud Drive, or anywhere else you like. To bring it back on a new phone, use **Restore** and pick that file. Restoring adds what the phone is missing; what is already there stays.
 
 ### How do I delete my data?
 
-Go to **Settings → Delete all Pantri data**. This permanently deletes everything on our server tied to your copy of the app (the anonymous ID and the diagnostics linked to it), and clears all your recipes, lists and pantry on the phone. It can't be undone, so save a backup first if you might want your recipes later.
+Go to **Settings → Delete all my data**. This permanently deletes everything on our server tied to your copy of the app (your account if you have one, the anonymous ID and the diagnostics linked to it), and clears all your recipes, lists and pantry on the phone. People you shared with can keep what you shared. It can't be undone, so save a backup first if you might want your recipes later.
 
 Deleting the app also removes everything stored on the phone. If you'd like me to delete server data for you instead, email **dev@justgoup.app**.
 
