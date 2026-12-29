@@ -1,6 +1,6 @@
 # Pantri — Privacy Policy
 
-**Last updated:** December 28, 2026
+**Last updated:** December 29, 2026
 
 ## Our approach
 
@@ -64,7 +64,7 @@ you never turn it on, nothing in this section applies to you.
 **Pantri asks first.** Before the first use of AI a screen says what is sent and to whom, and
 nothing is sent until you tap **Allow**. If you tap **Not now**, Pantri works without AI, what
 you imported waits, and the question comes again when you next use something that needs AI. You
-can take the permission back at any time in **Settings → Use AI**; from then on nothing more is
+can take the permission back at any time in **Settings → Read and sort for me**; from then on nothing more is
 sent. The permission belongs to the device you gave it on. Everything below under "Recipe and
 shopping-list import", "Sorting recipes into folders" and "Reading recipes in your language"
 needs it.
