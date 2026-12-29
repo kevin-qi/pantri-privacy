@@ -9,7 +9,8 @@ sell your data, show ads, or track you across other apps or websites. You don't 
 account; you sign in only if you choose to share or to keep several devices the same. Data leaves your device
 only when you use a feature that needs it: importing a recipe or a shopping list, asking
 Pantri to sort recipes into a folder, sending us feedback, sharing with others, syncing your devices, limited
-reliability diagnostics, and verifying an in-app purchase if you make one.
+usage and reliability diagnostics, and verifying an in-app purchase if you make one. Before
+anything goes to an AI for the first time, Pantri asks you.
 
 ## Data stored on your device
 
@@ -60,29 +61,46 @@ you never turn it on, nothing in this section applies to you.
 
 ### Recipe and shopping-list import (AI parsing)
 
+**Pantri asks first.** Before the first use of AI a screen says what is sent and to whom, and
+nothing is sent until you tap **Allow**. If you tap **Not now**, Pantri works without AI, what
+you imported waits, and the question comes again when you next use something that needs AI. You
+can take the permission back at any time in **Settings → Use AI**; from then on nothing more is
+sent. The permission belongs to the device you gave it on. Everything below under "Recipe and
+shopping-list import", "Sorting recipes into folders" and "Reading recipes in your language"
+needs it.
+
 When you import a recipe, or paste or import a shopping list for Pantri to organize, the
 content you choose to import is sent through our secure relay to **OpenRouter**, which
 routes it to the AI model that extracts the ingredients, items, and instructions. The
 content sent is the import material itself — web page text, a video's caption or
-description, text you type or paste, or text extracted from a photo — and, so the AI can
+description, the words spoken in it, text you type or paste, or text extracted from a photo — and, so the AI can
 suggest a folder, the names and descriptions of your recipe folders. Nothing else is sent:
 we do **not** include your name, contact details, or device identifiers in these requests.
 
 For **photo imports**, the text is extracted **on your device** using your phone's built-in
 text-recognition capability. The photo itself is never sent to us or to any third party —
-only the extracted text enters the import process above.
+only the extracted text enters the import process above. (If you sync your devices, a copy of
+a recipe's photo is stored for you: see "Syncing your devices".)
+
+For **reels whose recipe is spoken**, the app downloads the sound of the reel to your device,
+turns it into text **on your device**, and deletes the sound. The sound is never sent to us or
+to the AI — only the words are, as described above.
 
 **Help improve imports (on unless you turn it off).** While this setting is on, our server
 keeps the **text** of each recipe import that Pantri sent to the AI — the page text, caption
-or description, the text you pasted, or the text read from your photo, and the names and
+or description, the words spoken in a video, the text you pasted, or the text read from your photo, and the names and
 descriptions of your folders that went with it — the **link** you imported from, and what
 the AI made of it, so we can fix imports that fail and test improvements on real examples. This
 text can hold personal details, for example anything written in a photo you import, text
 you paste, or the caption of a private post. It is kept **with your app account's
 identifier** (it is linked to you, not anonymous), for **90 days**, and is deleted sooner
-when you delete your account. The photo itself is never kept. You can turn this off at any
-time in **Settings → Imports → Help improve imports**; it applies from your next import.
+when you delete your account. The photo and the sound are never kept. The switch is on the screen
+that asks you about AI, and you can turn it off at any
+time in **Settings → Help improve imports**; it applies from your next import.
 Shopping lists you import or organize are never kept.
+
+**Public links.** A video without recipe text may be read by Google through OpenRouter (only its public link is sent),
+and recipes read from public links may be kept, without any name, and reused for others.
 
 ### Sorting recipes into folders
 
@@ -105,8 +123,11 @@ read it. Don't include anything you wouldn't want us to see.
 ### Fetching public source pages
 
 When you import from a link, the app fetches the public page — a recipe website, or public
-metadata from services like YouTube, TikTok, or Instagram — the same way a web browser
-would, to obtain the recipe content.
+metadata from services like YouTube, TikTok, or Instagram — directly from your device, to obtain
+the recipe content. As with any visit, that service sees your device's network address. The app
+asks in the way each service answers: most as a web browser would, Instagram as the services that
+make link previews do, and YouTube as a video app does. It never signs in and sends the service
+nothing about you or your recipes.
 
 ## Anonymous identity
 
@@ -124,15 +145,17 @@ only a one-way hash of the result.
 
 ## Diagnostics
 
-To keep the app reliable, we collect **limited, non-personal** diagnostics. They carry a
-random install identifier (not your Apple or Google account, and not an advertising ID)
-and are associated with the anonymous identifier above:
+To keep the app reliable, we collect **limited** diagnostics. They carry a
+random install identifier (not an advertising ID)
+and are **linked to the identifier above**, so to your account if you signed in:
 
 - **Usage events** — for example, which type of import source was used, simple counts,
   timings, and categories of errors, along with the app version, operating system version,
   and platform. When you import from a link, the **URL of the page you import** is
-  recorded in our service logs so we can diagnose failed imports. These events do **not**
-  include your recipes, your lists, or the text you import.
+  recorded with these events and in our service logs, linked to the same identifier, so we can
+  diagnose failed imports. So are the names of the foods in an import, to improve how
+  foods are recognized. Otherwise these events do **not** include your recipes, your lists, or
+  the text you import.
 - **Crash reports** — a sanitized record of the type of error and where in the app's code it
   occurred, including crash diagnostics provided by iOS. These are stripped of your recipes,
   imported content, URLs, and any credentials.
@@ -156,14 +179,14 @@ Pantri sends no notifications, and we do not use push notification tokens.
   parsing requests, verifies purchases, stores what people share and sync, and
   stores the diagnostics described above.
 - **Apple** — Sign in with Apple, only if you choose to share or sync.
-- **OpenRouter** and the AI model providers it routes to — process the content you import
-  in order to return the parsed result. We may change the specific underlying model over
+- **OpenRouter** and the AI model providers it routes to — once you allow it, process the text
+  described under "Data that leaves your device" in order to read, sort and translate it. We may change the specific underlying model over
   time; the categories of data sent do not change.
 - **Apple and Google Firebase (App Check)** — confirm that it is the genuine app on a real
   device. Google receives Apple's proof, the device model, the system version and the name of
   the app, and none of your recipes or lists.
-- **Apple / Google on-device text recognition** — used for photo import. Runs on your
-  device; images are not sent to us or a third party.
+- **Apple / Google on-device text and speech recognition** — used for photos and reels. Runs on
+  your device; images and sound are not sent to us or a third party for it.
 
 We do not use advertising SDKs, and we do not sell or share your data with data brokers.
 
